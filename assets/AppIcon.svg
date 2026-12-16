@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Pack the Plane app icon: white fuselage side profile facing right,
+       blue cheatline through round windows, dark cockpit, orange nose,
+       big foreground wing with one attached engine, far wing, tail.
+       No wheels, no floating engine, no text. -->
+  <rect width="1024" height="1024" fill="#0b2a52"/>
+  <circle cx="512" cy="470" r="400" fill="#123a6b"/>
+  <circle cx="150" cy="140" r="10" fill="#7fb2e5"/>
+  <circle cx="880" cy="120" r="13" fill="#7fb2e5"/>
+  <circle cx="760" cy="210" r="8" fill="#7fb2e5"/>
+  <circle cx="240" cy="240" r="8" fill="#7fb2e5"/>
+
+  <!-- far wing (behind fuselage, darker) -->
+  <path d="M545 355 L395 185 Q385 168 408 166 L468 162 Q482 162 492 176 L625 340 Z" fill="#2e6da8"/>
+
+  <!-- tail fin -->
+  <path d="M150 400 L215 175 Q222 150 252 152 L330 158 Q355 160 352 188 L330 385 Z" fill="#f97316"/>
+  <path d="M198 272 L332 278 L326 330 L182 326 Z" fill="#1a7fd4"/>
+
+  <!-- horizontal stabilizer -->
+  <path d="M175 500 L70 585 Q55 598 78 602 L150 605 Q165 605 178 592 L245 525 Z" fill="#1a7fd4"/>
+
+  <!-- fuselage -->
+  <path d="M125 445
+           Q125 365 235 345
+           Q480 305 760 325
+           Q905 338 950 425
+           Q962 450 950 478
+           Q905 560 740 575
+           Q430 600 240 580
+           Q130 565 125 445 Z" fill="#ffffff"/>
+  <!-- belly shading -->
+  <path d="M140 505 Q450 565 905 500 Q860 562 740 575 Q430 600 240 580 Q165 568 140 505 Z" fill="#dbeafe"/>
+
+  <!-- orange nose cap -->
+  <path d="M855 352 Q930 378 950 425 Q962 450 950 478 Q928 525 858 552 Q888 450 855 352 Z" fill="#f97316"/>
+
+  <!-- blue cheatline -->
+  <path d="M132 430 Q500 402 852 420 Q860 446 852 470 Q500 452 134 476 Q126 452 132 430 Z" fill="#1a7fd4"/>
+
+  <!-- round windows on the cheatline -->
+  <g fill="#0b2a52" stroke="#ffffff" stroke-width="5">
+    <circle cx="300" cy="442" r="19"/>
+    <circle cx="375" cy="439" r="19"/>
+    <circle cx="450" cy="437" r="19"/>
+    <circle cx="525" cy="437" r="19"/>
+    <circle cx="600" cy="438" r="19"/>
+    <circle cx="675" cy="440" r="19"/>
+  </g>
+
+  <!-- cockpit -->
+  <path d="M762 362 Q828 372 862 405 Q868 412 858 416 L772 420 Q756 420 756 402 L756 378 Q756 360 762 362 Z" fill="#0b2a52"/>
+
+  <!-- foreground wing -->
+  <path d="M615 565 L355 855 Q342 872 320 870 L238 862 Q215 860 228 838 L425 555 Q470 535 615 565 Z" fill="#1a7fd4"/>
+  <path d="M355 855 L238 862 Q215 860 228 838 L262 782 L398 792 Z" fill="#f97316"/>
+
+  <!-- engine pylon (connects wing to engine) -->
+  <path d="M470 610 L545 632 L540 700 L465 685 Z" fill="#155e9c"/>
+
+  <!-- engine, attached under the wing -->
+  <rect x="360" y="678" width="225" height="108" rx="54" fill="#ffffff"/>
+  <rect x="360" y="678" width="225" height="108" rx="54" fill="none" stroke="#cbd5e1" stroke-width="4"/>
+  <path d="M392 682 L430 682 L430 782 L392 782 Q362 760 362 732 Q362 704 392 682 Z" fill="#f97316"/>
+  <ellipse cx="560" cy="732" rx="26" ry="46" fill="#0b2a52"/>
+  <ellipse cx="562" cy="732" rx="12" ry="26" fill="#334155"/>
+
+</svg>

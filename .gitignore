@@ -1,0 +1,20 @@
+# Dependencies — installed by `npm ci` (locally and in CI).
+node_modules/
+
+# macOS junk.
+.DS_Store
+
+# The iOS native project is GENERATED, never committed:
+#   npx cap add ios        (creates ios/App/App.xcodeproj)
+#   npm run ios:overlay    (copies ios-overlay/ over it)
+#   npx cap sync ios       (copies www/ in, runs pod install)
+# Hand-written native files live in ios-overlay/.
+ios/
+
+# AdMob plugin JS is copied from node_modules at build time
+# (scripts/sync-game.sh locally, codemagic.yaml in CI).
+www/admob-plugin.js
+
+# NOTE: www/index.html IS committed on purpose — it is the checked-in copy
+# of the game (synced from the artifact by scripts/sync-game.sh). Refresh
+# it after every game change and commit the result.

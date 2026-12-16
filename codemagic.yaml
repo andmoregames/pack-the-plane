@@ -1,0 +1,140 @@
+# codemagic.yaml — Pack the Plane (Capacitor iOS) cloud build.
+#
+# Builds the iOS app on a Codemagic cloud Mac and uploads the signed
+# IPA to TestFlight. Builds are started manually from the Codemagic UI
+# (no triggering section) so free minutes are never spent by accident.
+#
+# Fresh clone every build:
+#   1. npm ci
+#   2. Stage the AdMob plugin JS into www/ (the game lazy-loads it).
+#   3. Guard the checked-in game: real Pack the Plane AdMob unit present, no
+#      Google test IDs, no placeholders.
+#   4. npx cap add ios (ios/ is gitignored, generated per build)
+#   5. npm run ios:overlay (Info.plist + AppDelegate + AppIcon, guards)
+#   6. Pin UMP 2.x + deployment target 15.0, then cap sync (pod install)
+#   7. Fetch signing files, build the IPA from the workspace, publish
+#      to TestFlight (never straight to the App Store).
+#
+# SECRETS: the `pack-the-plane` variable group must exist in Codemagic
+# (app settings -> Environment variables). Variable groups are scoped
+# per app, so this app needs its own group with the same 4 secure
+# variables as the other AndMore games:
+#   APP_STORE_CONNECT_KEY_IDENTIFIER
+#   APP_STORE_CONNECT_PRIVATE_KEY
+#   APP_STORE_CONNECT_ISSUER_ID
+#   CERTIFICATE_PRIVATE_KEY
+# Nothing secret lives in this file or the repo.
+#
+# ADS: real Pack the Plane AdMob IDs live in scripts/admob-ids.sh
+# (single drop-in slot file; sync-game.sh propagates them into
+# www/index.html and Info.plist). Guards below FAIL while the slots
+# still hold placeholders or Google test IDs — that is intentional:
+# create the AdMob iOS app + interstitial first, fill the slots,
+# re-run scripts/sync-game.sh, commit. Non-personalized, pre-level only.
+
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      groups:
+        - pack-the-plane
+      vars:
+        BUNDLE_ID: com.andmore.packtheplane
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_WORKSPACE: ios/App/App.xcworkspace
+        XCODE_SCHEME: App
+      xcode: latest
+      cocoapods: default
+      node: lts
+    cache:
+      cache_paths:
+        - $HOME/.npm
+        - $CM_BUILD_DIR/node_modules
+    scripts:
+      - name: Guard — bundle ID and ad IDs
+        script: |
+          APP_ID=$(grep -o "appId: '[^']*'" capacitor.config.ts | cut -d"'" -f2)
+          if [ "$APP_ID" != "$BUNDLE_ID" ]; then
+            echo "ERROR: capacitor.config.ts appId ($APP_ID) != BUNDLE_ID ($BUNDLE_ID)" >&2
+            exit 1
+          fi
+          grep -q "$BUNDLE_ID" ios-overlay/App/Info.plist \
+            || { echo "ERROR: bundle ID missing from overlay Info.plist" >&2; exit 1; }
+          if grep -q "3940256099942544" www/index.html ios-overlay/App/Info.plist; then
+            echo "ERROR: Google TEST ad ID present — wire the real Pack the Plane IDs first" >&2
+            exit 1
+          fi
+          if grep -q "PLACEHOLDER" www/index.html ios-overlay/App/Info.plist; then
+            echo "ERROR: placeholder ad ID present — wire the real Pack the Plane IDs first" >&2
+            exit 1
+          fi
+          grep -Eq "ca-app-pub-1206009378507428/[0-9]+" www/index.html \
+            || { echo "ERROR: real Pack the Plane interstitial unit missing from www/index.html" >&2; exit 1; }
+          grep -A1 "GADApplicationIdentifier" ios-overlay/App/Info.plist | grep -Eq "ca-app-pub-1206009378507428~[0-9]+" \
+            || { echo "ERROR: real Pack the Plane AdMob App ID missing from Info.plist" >&2; exit 1; }
+          echo "OK: bundle ID $BUNDLE_ID, real Pack the Plane AdMob IDs present, no test IDs"
+      - name: Install npm dependencies
+        script: npm ci
+      - name: Stage AdMob plugin JS into www/
+        script: |
+          test -f node_modules/@capacitor-community/admob/dist/plugin.js \
+            || { echo "ERROR: AdMob plugin JS missing — did npm ci fail?" >&2; exit 1; }
+          cp node_modules/@capacitor-community/admob/dist/plugin.js www/admob-plugin.js
+          echo "OK: www/admob-plugin.js staged"
+      - name: Sanity-check the checked-in game
+        script: |
+          test -s www/index.html || { echo "ERROR: www/index.html missing or empty" >&2; exit 1; }
+          grep -q "pack-the-plane-save-v1" www/index.html \
+            || { echo "ERROR: save key missing — www/index.html is not Pack the Plane" >&2; exit 1; }
+          grep -q "safe-area-inset-top" www/index.html \
+            || { echo "ERROR: safe-area top padding missing — re-run scripts/sync-game.sh" >&2; exit 1; }
+          echo "OK: www/index.html is Pack the Plane with wrapper patches"
+      - name: Generate the iOS project and apply the overlay
+        script: |
+          npx cap add ios
+          npm run ios:overlay
+      - name: Pin UMP 2.x + deployment target 15.0
+        script: bash scripts/pin-ump-pod.sh
+      - name: Sync Capacitor (copies www/ in, runs pod install)
+        script: |
+          npx cap sync ios
+          # cap sync exits 0 even when pod install fails, so assert the
+          # results: UMP pinned to 2.x and the workspace really exists.
+          grep -q "GoogleUserMessagingPlatform (2" ios/App/Podfile.lock \
+            || { echo "ERROR: Podfile.lock does not pin UMP 2.x — pod install did not apply the pin" >&2; exit 1; }
+          test -d "$XCODE_WORKSPACE" \
+            || { echo "ERROR: $XCODE_WORKSPACE missing — pod install did not run" >&2; exit 1; }
+          echo "OK: UMP 2.x pinned, workspace exists"
+      - name: Set up code signing
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
+          xcode-project use-profiles --project "$XCODE_PROJECT"
+          PROFILE_COUNT=$(find "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" "$HOME/Library/MobileDevice/Provisioning Profiles" -maxdepth 1 -name '*.mobileprovision' 2>/dev/null | wc -l)
+          if [ "$PROFILE_COUNT" -eq 0 ]; then
+            echo "ERROR: no .mobileprovision downloaded for $BUNDLE_ID" >&2
+            exit 1
+          fi
+          echo "OK: $PROFILE_COUNT provisioning profile(s) downloaded and applied"
+      - name: Build IPA
+        script: |
+          # Capacitor is a CocoaPods dependency: archive the workspace,
+          # not the bare project, or module resolution fails.
+          xcode-project build-ipa \
+            --workspace "$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
+        submit_to_app_store: false

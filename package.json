@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "@capacitor-community/admob": "^6.2.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/core": "6.2.3",
+    "@capacitor/haptics": "^6.0.0",
+    "@capacitor/ios": "6.2.3",
+    "@capacitor/status-bar": "^6.0.0"
+  },
+  "description": "Pack the Plane \u2014 iOS wrapper (Capacitor) around the Pack the Plane web game. The game is bundled as a local web app in www/; see scripts/sync-game.sh.",
+  "devDependencies": {
+    "@capacitor/cli": "6.2.3",
+    "typescript": "^5.4.0"
+  },
+  "name": "pack-the-plane-ios",
+  "private": true,
+  "scripts": {
+    "build": "npm run sync:game && npx cap sync ios",
+    "ios:overlay": "bash scripts/apply-ios-overlay.sh",
+    "ios:pin-ump": "bash scripts/pin-ump-pod.sh",
+    "open:ios": "npx cap open ios",
+    "sync:game": "bash scripts/sync-game.sh",
+    "sync:ios": "npx cap sync ios"
+  },
+  "version": "1.0.0"
+}
