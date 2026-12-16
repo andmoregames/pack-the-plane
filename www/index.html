@@ -47,7 +47,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .home-hero h1{font-size:clamp(38px,8vw,60px);margin:10px 0 2px;line-height:1.02;color:#ffffff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .home-hero h1 .plane-word{color:var(--gold)}
 .home-hero p.tag{display:block;background:transparent;border:none;border-radius:0;padding:0;box-shadow:none;margin:4px 0 10px;font-size:17px;font-weight:800;color:#eaf6ff;max-width:100%;white-space:normal;overflow-wrap:break-word}
-.hero-plane{max-width:620px;margin:0 auto;background:linear-gradient(180deg,#ffffff,#dff2ff);border-radius:22px;padding:6px 10px;box-shadow:var(--shadow)}
+.hero-plane{width:100%;max-width:620px;margin:0 auto;background:linear-gradient(180deg,#ffffff,#dff2ff);border-radius:22px;padding:6px 10px;box-shadow:var(--shadow)}
 .hero-plane svg{width:100%;height:auto;display:block}
 .home-stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
 .home-actions{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:16px auto 0}
@@ -102,7 +102,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .cabin-col{flex:0 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 .dock-col{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;gap:5px}
 .dock-col .group-grid{overflow:hidden;flex:1 1 auto;align-content:start;grid-auto-rows:var(--cardH,88px);padding:0;min-height:0;touch-action:pan-y}
-@media (min-width:980px){.game-main{flex-direction:row;align-items:flex-start}.cabin-col{flex:1.45}.dock-col{flex:1;justify-content:flex-start;align-self:stretch}}
+@media (min-width:1100px){.game-main{flex-direction:row;align-items:stretch}.cabin-col{flex:1.45;justify-content:center}.dock-col{flex:1;justify-content:flex-start;align-self:stretch}.dock-col .group-grid{align-content:center}}
 .status-line{flex:none;min-height:24px;font-weight:900;font-size:12.5px;line-height:1.25;text-align:center;padding:4px 8px;border-radius:10px;background:var(--chip);border:2px dashed var(--card-line);color:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .status-line.warn{background:#ffe9ef;border-color:var(--bad);color:#8f1030}
 @media (prefers-color-scheme: dark){.status-line.warn{background:#4a1030;color:#ffd7e2}}
@@ -182,7 +182,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .dock-head h3{margin:0;font-size:13px}.dock-head .spacer{flex:1}
 .queue-note{font-size:11px;font-weight:800;color:var(--ink-soft)}
 .group-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-@media (min-width:980px){.group-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.group-grid{grid-template-columns:repeat(2,1fr)}}
 .group-card{text-align:left;background:var(--card);border:2px solid var(--card-line);border-radius:12px;padding:6px 5px;display:flex;flex-direction:column;justify-content:center;min-height:0;height:100%;box-shadow:0 2px 0 rgba(20,48,77,.1);position:relative;width:100%;overflow:hidden}
 .group-card:active{transform:translateY(1px)}
 .group-card.selected{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,183,3,.5),0 2px 0 rgba(20,48,77,.1);background:#fffaf0}
@@ -294,13 +294,44 @@ svg.ic{width:20px;height:20px;flex:none}
   .home-nav .btn{min-height:88px;font-size:15px}
   .progress-note{max-width:700px}
   .home-stats{gap:10px}
+  .home-hero h1{font-size:64px}
+  .home-hero p.tag{font-size:19px}
+  #playBtn{min-height:72px;font-size:23px}
+  .progress-note{padding:14px 18px}
+  .chip{font-size:15px}
+}
+/* Large tablets / desktop: home column widens further */
+@media (min-width:1100px){
+  .hero-plane{max-width:820px}
+  .home-actions{max-width:640px}
+  .home-nav{max-width:820px}
+  .home-nav .btn{min-height:96px;font-size:16px}
+  .progress-note{max-width:820px}
+  .home-hero h1{font-size:72px}
+}
+/* Tall screens (iPad portrait/landscape, tall desktops): the home screen fills the
+   full viewport height and the hero distributes its content vertically, so the
+   page never ends at 60% of the frame over a blank band */
+@media (min-height:900px){
+  #screen-home{display:flex;flex-direction:column;min-height:100dvh}
+  .home-hero{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly}
 }
 /* Game on tablets in portrait (below the side-by-side breakpoint): bigger type and controls */
-@media (min-width:760px) and (max-width:979px){
+@media (min-width:760px) and (max-width:1099px){
   .flight-bar .flight-no{font-size:15px}
   .status-line{font-size:13.5px;min-height:28px}
   .dock-head h3{font-size:15px}
   .controls-row .btn{min-height:46px;font-size:14.5px}
+}
+/* Very tall game screens (iPad portrait): leftover height goes to the sky panel —
+   the cabin centers in it — and the dock keeps its natural height at the bottom
+   with the controls, instead of everything huddling at the top of the frame */
+@media (min-height:1150px){
+  .cabin-col{flex:1 1 auto;justify-content:center}
+  .dock-col{flex:0 1 auto}
+  .group-card .g-name{font-size:12.5px}
+  .tag{font-size:9.5px}
+  .status-line{font-size:14px}
 }
 /* Short viewports (375x667, 414x736): compact the cabin furniture so a 4-row cabin
    plus the full dock fits one page — measured overhead in fitCabin shrinks with it */
@@ -1353,7 +1384,9 @@ function fitCabin(){
   var maxW=isWide?54:(rowsN<=2?92:(rowsN<=3?76:62));
   if(cw>=560&&!isWide) maxW+=30; /* tablets: seats may grow into the wider cabin instead of leaving side bands */
   if(cw>=900&&!isWide) maxW+=16;
+  if(window.innerWidth>=1100) maxW+=22; /* side-by-side tablets: seats grow toward the tall column */
   if(isWide&&cw>=900) maxW=64;
+  if(isWide&&window.innerWidth>=1100) maxW=76;
   var w=Math.max(26,Math.min(maxW,seatW));
   var h=Math.round(w*1.15); /* height follows width, not the leftover screen height */
   /* One-page budget, measured not guessed: the dock's true height is the status
@@ -1363,14 +1396,14 @@ function fitCabin(){
      first (88 -> 62px, avatars scaling with them), then seats shrink, so on a
      4-row cabin at phone height both card rows stay fully inside the page with
      their chips — nothing is clipped by the pager or the controls. */
-  var sideBySide=window.innerWidth>=980;
+  var sideBySide=window.innerWidth>=1100;
   var vh=window.innerHeight||800;
   var fbEl=document.querySelector(".flight-bar");
   var fbH=(fbEl&&fbEl.offsetHeight)||50;
   var noseEl=document.querySelector(".cabin-nose"), binEl=$("binStrip"), tailEl=document.querySelector(".cabin-tail");
   var overhead=((noseEl&&noseEl.offsetHeight)||42)+((binEl&&binEl.offsetHeight)||22)+((tailEl&&tailEl.offsetHeight)||18)+14; /* + bin margin, rows margin, cabin padding */
   var cardH=88;
-  if(vh>=1150) cardH=118; else if(vh>=900) cardH=104; /* tall screens (iPad): cards grow so the dock fills its half instead of leaving a band */
+  if(vh>=1300) cardH=136; else if(vh>=1150) cardH=124; else if(vh>=900) cardH=104; /* tall screens (iPad): cards grow so the dock fills its half instead of leaving a band */
   if(vh<800) cardH=80; if(vh<740) cardH=76; if(vh<690) cardH=71; if(vh<630) cardH=66; if(vh<580) cardH=62;
   function cabinRoom(ch){
     if(sideBySide) return vh-fbH-24;
@@ -1389,7 +1422,7 @@ function fitCabin(){
   else if(maxHByBudget>h){
     /* Room to spare (tablets, tall phones): grow the seats toward the budget so the
        cabin fills its area instead of floating in a short band with empty space below. */
-    var growWCap=maxW+(cw>=560?26:0);
+    var growWCap=maxW+(cw>=560?26:0)+(window.innerWidth>=1100?18:0);
     var gh=Math.min(maxHByBudget,Math.round(growWCap*1.15),Math.round(seatW*1.15));
     if(gh>h){ h=gh; w=Math.max(w,Math.min(seatW,growWCap,Math.round(h/1.15))); }
   }
@@ -2315,7 +2348,7 @@ function runFlightChecks(){
     var cc=getComputedStyle(document.querySelector(".cabin-col"));
     assert(cc.overflowY!=="auto"&&cc.overflowY!=="scroll","Cabin still scrolls");
     var grid=getComputedStyle($("groupGrid"));
-    var expectCols=window.innerWidth>=980?2:3;
+    var expectCols=window.innerWidth>=1100?2:3;
     assert(grid.gridTemplateColumns.split(" ").length===expectCols,"Dock should be "+expectCols+" across at this width, got: "+grid.gridTemplateColumns);
     assert($("departBtn")&&$("hintBtn")&&$("undoBtn")&&$("restartBtn"),"A boarding control is missing from the dock");
     assert(!document.querySelector("."+"bin"+"-pill")&&$("rowsEl").textContent.indexOf("LE"+"FT")<0&&$("rowsEl").textContent.indexOf("RI"+"GHT")<0,"Capacity bar or side label still rendered");
