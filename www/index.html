@@ -21,7 +21,7 @@
 html,body{overflow-x:clip;max-width:100%}
 .screen{min-width:0}.home-hero{min-width:0}
 html,body{margin:0;padding:0}
-body{font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1) 0,var(--bg1) 120px,var(--bg2) 320px,var(--bg2));min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--bg2);min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3,.font-display{font-family:"Baloo 2","Nunito",system-ui,sans-serif}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -43,10 +43,10 @@ svg.ic{width:20px;height:20px;flex:none}
 .icon-btn:active{transform:translateY(2px)} .icon-btn svg{width:22px;height:22px}
 .on-dark{color:#fff}
 /* home */
-.home-hero{text-align:center;padding:4px 6px 0}
-.home-hero h1{font-size:clamp(38px,8vw,60px);margin:4px 0 2px;line-height:1.02;color:#fff}
+.home-hero{text-align:center;padding:14px 12px 16px;background:linear-gradient(180deg,#0b2a52 0%,#123f74 70%,#17507f 100%);border:2px solid #0a2342;border-radius:24px;box-shadow:var(--shadow);margin-top:2px}
+.home-hero h1{font-size:clamp(38px,8vw,60px);margin:10px 0 2px;line-height:1.02;color:#ffffff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .home-hero h1 .plane-word{color:var(--gold)}
-.home-hero p.tag{margin:4px 0 10px;font-size:17px;font-weight:800;color:#cfe6ff;max-width:100%;white-space:normal;overflow-wrap:break-word}
+.home-hero p.tag{display:block;background:transparent;border:none;border-radius:0;padding:0;box-shadow:none;margin:4px 0 10px;font-size:17px;font-weight:800;color:#eaf6ff;max-width:100%;white-space:normal;overflow-wrap:break-word}
 .hero-plane{max-width:620px;margin:0 auto;background:linear-gradient(180deg,#ffffff,#dff2ff);border-radius:22px;padding:6px 10px;box-shadow:var(--shadow)}
 .hero-plane svg{width:100%;height:auto;display:block}
 .home-stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
@@ -285,6 +285,56 @@ svg.ic{width:20px;height:20px;flex:none}
 .hangar-plane .crew-strip svg{width:42px;height:42px}
 .seat-preview{display:flex;gap:5px;justify-content:center;padding:8px 0 4px}
 .seat-preview span{display:block;width:36px;height:40px;border-radius:11px 11px 8px 8px;border:2px solid rgba(0,0,0,.2);box-shadow:inset 0 -7px 0 rgba(0,0,0,.16),inset 0 10px 0 rgba(255,255,255,.38),0 3px 0 rgba(20,48,77,.15)}
+/* ---- screenshot-fix pass: iPad space use, short-screen budget, objectives fit ---- */
+/* Home on tablets: widen the column so the page uses the screen instead of a narrow phone strip */
+@media (min-width:760px){
+  .hero-plane{max-width:700px}
+  .home-actions{max-width:560px}
+  .home-nav{max-width:700px;gap:12px}
+  .home-nav .btn{min-height:88px;font-size:15px}
+  .progress-note{max-width:700px}
+  .home-stats{gap:10px}
+}
+/* Game on tablets in portrait (below the side-by-side breakpoint): bigger type and controls */
+@media (min-width:760px) and (max-width:979px){
+  .flight-bar .flight-no{font-size:15px}
+  .status-line{font-size:13.5px;min-height:28px}
+  .dock-head h3{font-size:15px}
+  .controls-row .btn{min-height:46px;font-size:14.5px}
+}
+/* Short viewports (375x667, 414x736): compact the cabin furniture so a 4-row cabin
+   plus the full dock fits one page — measured overhead in fitCabin shrinks with it */
+@media (max-height:800px){
+  .cabin-nose{padding-top:3px}
+  .cockpit{padding:1px 8px}
+  .cockpit .crew svg{width:15px;height:15px}
+  .cockpit .glass span{width:26px;height:9px}
+  .door{font-size:8px;padding:0 6px}
+  .svc{font-size:7px;padding:0 5px}
+  .door-row{padding-top:2px}
+  .bin-strip{margin-top:2px;padding:1px 7px}
+  .bin-txt{font-size:9px}
+  .cabin-tail{padding-bottom:1px}
+  .cabin-tail .cone{height:9px}
+  .cabin-tail .tail-name{font-size:7px}
+  .status-line{min-height:22px;font-size:12px;padding:3px 7px}
+  .flight-bar{min-height:40px;padding:4px 7px}
+}
+/* Objectives modal: header + list + buttons in a flex column; only the list scrolls,
+   so Start Boarding is always on screen even for Flight 16's long brief */
+#objectivesOverlay .modal{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);overflow:hidden;padding:16px}
+#objectivesOverlay .modal h2{flex:none}
+#objectivesOverlay .modal>p{flex:none}
+#objBody{flex:none}
+#objBody p{font-size:14px;line-height:1.38;margin:4px 0}
+#objList{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:8px 0 0;padding-right:2px}
+#objectivesOverlay .btn-row{flex:none;margin-top:12px}
+@media (max-height:740px){
+  #objectivesOverlay .modal{padding:13px}
+  #objectivesOverlay .modal h2{font-size:21px}
+  .objective-list{gap:5px}
+  .objective-list li{font-size:13.5px;padding:7px 9px}
+}
 @media (prefers-reduced-motion: reduce){.seat.valid-anchor,#departBtn,.flyer svg,.group-card.selected .avatars svg,.takeoff-scene .cloud{animation:none}*{transition-duration:.01ms !important}}
 
       /* pack-the-plane-ios: safe-area top padding */
@@ -1280,7 +1330,7 @@ function startLevel(level,skipRestore){
   setStatus(restored?"Welcome back — your boarding so far was restored. Progress auto-saves as you play.":(level.id===1?"Tap Ms. Ada or Mr. Ben below, then tap any seat.":"Tap a passenger, then tap a seat."), restored?"good":"");
   updateProgress(); syncInProgress(); persist();
 }
-function setStatus(msg,kind){ var s=$("statusLine"); s.textContent=msg; s.className="status-line"+(kind?" "+kind:""); }
+function setStatus(msg,kind){ var s=$("statusLine"); s.textContent=msg; s.className="status-line"+(kind?" "+kind:""); if(window.requestAnimationFrame) requestAnimationFrame(function(){ fitCorrection(); }); }
 function updateProgress(){
   var boarded=game.groups.filter(function(g){return g.boarded;}).reduce(function(a,g){return a+g.size;},0);
   var total=totalPax(game.level);
@@ -1301,6 +1351,9 @@ function fitCabin(){
   var rowGap = rowsN<=2?10:(rowsN<=3?8:6); /* natural seat spacing — rows never stretch apart */
   var isWide=cols>=9;
   var maxW=isWide?54:(rowsN<=2?92:(rowsN<=3?76:62));
+  if(cw>=560&&!isWide) maxW+=30; /* tablets: seats may grow into the wider cabin instead of leaving side bands */
+  if(cw>=900&&!isWide) maxW+=16;
+  if(isWide&&cw>=900) maxW=64;
   var w=Math.max(26,Math.min(maxW,seatW));
   var h=Math.round(w*1.15); /* height follows width, not the leftover screen height */
   /* One-page budget, measured not guessed: the dock's true height is the status
@@ -1317,12 +1370,13 @@ function fitCabin(){
   var noseEl=document.querySelector(".cabin-nose"), binEl=$("binStrip"), tailEl=document.querySelector(".cabin-tail");
   var overhead=((noseEl&&noseEl.offsetHeight)||42)+((binEl&&binEl.offsetHeight)||22)+((tailEl&&tailEl.offsetHeight)||18)+14; /* + bin margin, rows margin, cabin padding */
   var cardH=88;
-  if(vh<780) cardH=82; if(vh<700) cardH=76; if(vh<640) cardH=70; if(vh<580) cardH=64;
+  if(vh>=1150) cardH=118; else if(vh>=900) cardH=104; /* tall screens (iPad): cards grow so the dock fills its half instead of leaving a band */
+  if(vh<800) cardH=80; if(vh<740) cardH=76; if(vh<690) cardH=71; if(vh<630) cardH=66; if(vh<580) cardH=62;
   function cabinRoom(ch){
     if(sideBySide) return vh-fbH-24;
     var stEl=$("statusLine"), dhEl=document.querySelector(".dock-head"), ctEl=document.querySelector(".controls-row");
     var dockH=((stEl&&stEl.offsetHeight)||24)+((dhEl&&dhEl.offsetHeight)||18)+(ch*2+5)+((game.level.groups.length>6)?44:0)+((ctEl&&ctEl.offsetHeight)||40)+(game.complete?54:0)+34; /* gaps + page padding; Take Off bar reserved once boarding completes */
-    return vh-fbH-dockH-8;
+    return vh-fbH-dockH-24; /* extra safety margin: a long status line wrapping to two lines must never push the second card row under the controls */
   }
   var maxHByBudget=Math.floor((cabinRoom(cardH)-overhead-(rowsN-1)*rowGap)/rowsN);
   if(maxHByBudget>0&&h>maxHByBudget){
@@ -1332,11 +1386,41 @@ function fitCabin(){
     h=Math.max(28,h);
     if(h<Math.round(w*0.92)) w=Math.max(26,Math.round(h*1.02));
   }
+  else if(maxHByBudget>h){
+    /* Room to spare (tablets, tall phones): grow the seats toward the budget so the
+       cabin fills its area instead of floating in a short band with empty space below. */
+    var growWCap=maxW+(cw>=560?26:0);
+    var gh=Math.min(maxHByBudget,Math.round(growWCap*1.15),Math.round(seatW*1.15));
+    if(gh>h){ h=gh; w=Math.max(w,Math.min(seatW,growWCap,Math.round(h/1.15))); }
+  }
   if(screen){ screen.style.setProperty("--cardH",cardH+"px"); screen.style.setProperty("--avatarH",Math.max(24,Math.round(cardH*0.42))+"px"); }
   cabin.style.setProperty("--seatW",w+"px");
   cabin.style.setProperty("--seatH",h+"px");
   cabin.style.setProperty("--rowGap",rowGap+"px");
   cabin.style.setProperty("--seatGap",(cols>=9?3:5)+"px");
+  fitCorrection._n=0;
+  if(window.requestAnimationFrame) requestAnimationFrame(fitCorrection);
+}
+/* Post-layout self-check: if anything still overlaps or clips at the real rendered
+   size (long status text, taller flight bar, unusual viewport), step seat height
+   and card height down a notch at a time until the last card sits fully above the
+   controls, the cabin bottom is inside its column, and Take Off is on screen. */
+function fitCorrection(){
+  if(!game) return;
+  var scr=$("screen-game"); if(!scr||scr.classList.contains("hidden")) return;
+  var need=false;
+  var cards=document.querySelectorAll("#groupGrid .group-card"), ct=document.querySelector(".controls-row");
+  if(cards.length&&ct){ var last=cards[cards.length-1].getBoundingClientRect(), ctr=ct.getBoundingClientRect(); if(last.bottom>ctr.top+1) need=true; }
+  var cabin=$("cabin"), col=document.querySelector(".cabin-col");
+  if(cabin&&col){ if(cabin.getBoundingClientRect().bottom>col.getBoundingClientRect().bottom+2) need=true; }
+  var dep=$("departBtn");
+  if(dep&&!dep.classList.contains("hidden")){ if(dep.getBoundingClientRect().bottom>window.innerHeight-2) need=true; }
+  if(!need){ fitCorrection._n=0; return; }
+  fitCorrection._n=(fitCorrection._n||0)+1; if(fitCorrection._n>10) return;
+  if(cabin){ var curH=parseFloat(cabin.style.getPropertyValue("--seatH"))||48; if(curH>27) cabin.style.setProperty("--seatH",Math.max(26,curH-4)+"px"); }
+  var ch=parseInt(scr.style.getPropertyValue("--cardH"),10)||88;
+  if(ch>58){ var nch=ch-5; scr.style.setProperty("--cardH",nch+"px"); scr.style.setProperty("--avatarH",Math.max(22,Math.round(nch*0.42))+"px"); }
+  if(window.requestAnimationFrame) requestAnimationFrame(fitCorrection);
 }
 function renderCabin(){
   var wrap=$("rowsEl"); wrap.innerHTML=""; var level=game.level;
