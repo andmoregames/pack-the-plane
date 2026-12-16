@@ -8,5 +8,5 @@
 # (GADApplicationIdentifier). Release guards in codemagic.yaml and
 # scripts/apply-ios-overlay.sh FAIL while placeholders remain, and
 # Google test IDs (3940256099942544) are rejected everywhere.
-ADMOB_APP_ID="PLACEHOLDER_ADMOB_APP_ID"
-ADMOB_INTERSTITIAL_ID="PLACEHOLDER_ADMOB_INTERSTITIAL_ID"
+ADMOB_APP_ID="ca-app-pub-1206009378507428~2382479428"
+ADMOB_INTERSTITIAL_ID="ca-app-pub-1206009378507428/3963475206"
