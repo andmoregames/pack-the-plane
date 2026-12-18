@@ -126,7 +126,7 @@ workflows:
           with open(path, "rb") as f:
               check = plistlib.load(f)
           assert check["CFBundleDisplayName"] == "Pack the Plane", check
-          assert check["CFBundleVersion"] == "2", check
+          assert check["CFBundleVersion"] == "3", check
           print("After:", check["CFBundleDisplayName"], "| build", check["CFBundleVersion"])
           PYEOF
           # Also pin the generated-Info.plist build setting if present, so
