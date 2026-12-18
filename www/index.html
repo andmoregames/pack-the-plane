@@ -165,16 +165,28 @@ svg.ic{width:20px;height:20px;flex:none}
 .seat .rsv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:900;color:#8a6d2b;z-index:1;text-align:center;padding:2px}
 .seat.shake{animation:shake .35s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .seat.pop .occ{animation:pop .35s}@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
-/* ONE slim overhead-storage strip for the whole cabin (never per-row bars) */
-.bin-strip{flex:none;display:flex;align-items:center;gap:6px;margin:3px 2px 0;background:linear-gradient(180deg,#eef6fd,#dcecf8);border:1.5px solid #b9d9ee;border-radius:8px;padding:2px 8px;position:relative;z-index:1;box-shadow:inset 0 2px 0 #fff}
-.bin-strip .bin-ic{display:flex}.bin-strip .bin-ic svg{width:13px;height:13px}
-.bin-track{flex:1;height:8px;border-radius:99px;background:repeating-linear-gradient(90deg,#d7e9f6 0 13px,#bcd9ef 13px 14px);border:1px solid #9ec6e2;overflow:hidden}
-#binFill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--livery),var(--good));transition:width .45s}
-.bin-track{display:flex;gap:1px}
-.bin-seg{flex:1;height:100%;background:#d7e9f6;position:relative;overflow:hidden}
-.bin-seg i{position:absolute;inset:0;right:auto;background:linear-gradient(90deg,var(--livery),var(--good))}
-.bin-seg.full i{background:#ef476f}
-.bin-txt{font-size:9.5px;font-weight:900;color:#41617f;white-space:nowrap}
+/* ONE overhead-storage strip for the whole cabin (never per-row bars).
+   Plain words, big type, RED baggage accent: the head line reads
+   "Overhead bags 0/16", the segmented bar below is one segment per row
+   section — the first segment of each row is labeled with its row number,
+   every segment shows load/capacity, the fill is red as bags stow, and a
+   full section turns solid red and reads FULL. */
+.bin-strip{flex:none;display:flex;flex-direction:column;gap:3px;margin:3px 2px 0;background:linear-gradient(180deg,#fff5f5,#ffe9ea);border:1.5px solid #e8a0a6;border-radius:10px;padding:4px 8px 5px;position:relative;z-index:1;box-shadow:inset 0 2px 0 #fff}
+.bin-head{display:flex;align-items:center;gap:6px;min-width:0}
+.bin-strip .bin-ic{display:flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;background:#d92b3a;border-radius:6px;box-shadow:0 1px 0 rgba(120,10,20,.35)}
+.bin-strip .bin-ic svg{width:14px;height:14px}
+.bin-txt{font-size:13px;font-weight:900;color:#14304d;white-space:nowrap;letter-spacing:.1px}
+.bin-note{margin-left:auto;font-size:10.5px;font-weight:900;color:#7c4a12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bin-note.full{color:#b30f24}
+.bin-track{height:19px;border-radius:6px;background:#f3d9db;border:1px solid #d98a91;overflow:hidden;display:flex;gap:2px;padding:1px}
+#binFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#e5383b,#c1121f);border-radius:4px;transition:width .45s}
+.bin-seg{flex:1;height:100%;background:#fdf0f1;position:relative;overflow:hidden;border-radius:4px;border:1px solid rgba(185,15,36,.25)}
+.bin-seg i{position:absolute;inset:0;right:auto;background:linear-gradient(90deg,#e5383b,#c1121f)}
+.bin-seg em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:900;color:#5c1a20;letter-spacing:.1px;text-shadow:0 1px 0 rgba(255,255,255,.65);white-space:nowrap}
+.bin-seg.part em{color:#7f0d1d}
+.bin-seg.full{background:#c1121f;border-color:#8f0d1a}
+.bin-seg.full i{display:none}
+.bin-seg.full em{color:#fff;text-shadow:none;font-size:10.5px;letter-spacing:.6px}
 .bin-strip.pop{animation:pop .35s}
 /* boarding-complete panel fills the card area once everyone is seated */
 .complete-panel{grid-column:1/-1;grid-row:span 2;background:var(--card);border:2px solid var(--good);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;height:100%;box-shadow:0 2px 0 rgba(20,48,77,.1)}
@@ -183,7 +195,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .complete-panel .crew-party svg:nth-child(2){animation:waveBob 1s ease-in-out infinite;transform-origin:50% 92%}
 .cp-line{display:flex;align-items:center;gap:6px;font-weight:900;font-size:12.5px;color:var(--ink)}
 .cp-line svg{width:16px;height:16px;flex:none}
-.flyer .bag-count{position:absolute;right:-9px;top:-6px;background:var(--gold);color:#4a3200;font-size:10px;font-weight:900;border-radius:99px;padding:1px 5px;border:1.5px solid #fff}
+.flyer .bag-count{position:absolute;right:-9px;top:-6px;background:#d92b3a;color:#fff;font-size:10px;font-weight:900;border-radius:99px;padding:1px 5px;border:1.5px solid #fff}
 /* dock — all 6 groups at once, 3 across x 2 rows on phone */
 .dock-head{display:flex;align-items:center;gap:6px;flex:none;height:19px;min-height:19px;max-height:19px;overflow:hidden}
 .dock-head h3{margin:0;font-size:13px;white-space:nowrap}.dock-head .spacer{flex:1}
@@ -194,13 +206,18 @@ svg.ic{width:20px;height:20px;flex:none}
 .group-card:active{transform:translateY(1px)}
 .group-card.selected{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,183,3,.5),0 2px 0 rgba(20,48,77,.1);background:#fffaf0}
 @media (prefers-color-scheme: dark){.group-card.selected{background:#3d3413}}
+.group-card .avatars,.group-card .g-name,.group-card .g-tags,.group-card .g-bags{flex:none}
 .group-card .avatars{display:flex;gap:0;margin-bottom:2px;flex-wrap:nowrap;overflow:hidden;height:var(--avatarH,37px);align-items:flex-end}
 .group-card .avatars svg{width:var(--avatarH,37px);height:var(--avatarH,37px);flex:none}
 .group-card .avatars.many svg{width:calc(var(--avatarH,37px)*.73);height:calc(var(--avatarH,37px)*.73);margin-left:-7px}
 .group-card .avatars.many svg:first-child{margin-left:0}
-.group-card .g-bags{position:absolute;top:4px;right:4px;display:flex;align-items:center;gap:1px;background:rgba(255,255,255,.78);border:1px solid var(--card-line);border-radius:99px;padding:1px 4px}
-.group-card .g-bags svg{width:14px;height:14px}
-.group-card .g-bags b{font-size:9px;font-weight:900;color:var(--ink-soft)}
+/* Bag line: its own row under the tags on EVERY card, so it never covers a
+   face and cards never shift. Red pill with a white suitcase + plain words
+   ("2 bags"); zero-bag groups get the same row muted ("0 bags"). */
+.group-card .g-bags{display:flex;align-items:center;gap:4px;align-self:flex-start;margin-top:3px;background:#d92b3a;color:#fff;border:1.5px solid #a4133c;border-radius:7px;padding:1px 7px;font-size:10.5px;font-weight:900;line-height:1.15;white-space:nowrap;box-shadow:0 1px 0 rgba(120,10,20,.3)}
+.group-card .g-bags svg{width:13px;height:13px;flex:none}
+.group-card .g-bags.zero{background:var(--chip);color:var(--ink-soft);border-color:var(--card-line);box-shadow:none}
+.group-card.selected .g-bags{box-shadow:0 0 0 1.5px rgba(217,43,58,.35)}
 .group-card.selected .avatars svg:first-child{animation:waveBob 1s ease-in-out infinite;transform-origin:50% 92%}
 @keyframes waveBob{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-8deg) translateY(-2px)}}
 .flyer svg{animation:bob .28s ease-in-out infinite alternate}
@@ -350,8 +367,15 @@ svg.ic{width:20px;height:20px;flex:none}
   .door{font-size:8px;padding:0 6px}
   .svc{font-size:7px;padding:0 5px}
   .door-row{padding-top:2px}
-  .bin-strip{margin-top:2px;padding:1px 7px}
-  .bin-txt{font-size:9px}
+  .bin-strip{margin-top:2px;padding:3px 7px 4px}
+  .bin-txt{font-size:12px}
+  .bin-note{font-size:10px}
+  .bin-track{height:17px}
+  .bin-seg em{font-size:9.5px}
+  .group-card .g-name{font-size:10.5px}
+  .group-card .g-tags{margin-top:2px}
+  .tag{font-size:8px;padding:0 4px}
+  .group-card .g-bags{font-size:9.5px;padding:1px 6px;margin-top:2px}
   .cabin-tail{padding-bottom:1px}
   .cabin-tail .cone{height:9px}
   .cabin-tail .tail-name{font-size:7px}
@@ -360,8 +384,10 @@ svg.ic{width:20px;height:20px;flex:none}
 }
 /* Objectives modal: header + list + buttons in a flex column; only the list scrolls,
    so Start Boarding is always on screen even for Flight 16's long brief */
-#objectivesOverlay .modal{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);overflow:hidden;padding:16px}
-#objectivesOverlay .modal h2{flex:none}
+#objectivesOverlay{align-items:flex-start;overflow-y:auto}
+#objectivesOverlay .modal{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);overflow:hidden;padding:16px;margin:0 auto}
+#objectivesOverlay .modal h2{flex:none;font-size:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#objRoute{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #objectivesOverlay .modal>p{flex:none}
 #objBody{flex:none}
 #objBody p{font-size:14px;line-height:1.38;margin:4px 0}
@@ -385,7 +411,8 @@ svg.ic{width:20px;height:20px;flex:none}
 <symbol id="i-star" viewBox="0 0 24 24"><path fill="#ffb703" stroke="#e09c00" stroke-width="1.4" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
 <symbol id="i-star-off" viewBox="0 0 24 24"><path fill="#b9c9d6" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
 <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffb703" stroke="#e09c00" stroke-width="2"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#e09c00" stroke-width="1.6"/><path fill="#e09c00" d="M12 8.4l1.1 2.3 2.5.3-1.8 1.8.4 2.5L12 14.1l-2.2 1.2.4-2.5-1.8-1.8 2.5-.3z"/></symbol>
-<symbol id="i-bag" viewBox="0 0 24 24"><path fill="#8a5a2b" d="M4 9a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path fill="#a9713a" d="M4 12h16v3H4z"/><path fill="none" stroke="#5f3d18" stroke-width="1.8" d="M9 7V5.5A2.5 2.5 0 0111.5 3h1A2.5 2.5 0 0115 5.5V7"/><circle cx="9" cy="13.5" r="1.1" fill="#ffd98a"/><circle cx="15" cy="13.5" r="1.1" fill="#ffd98a"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path fill="#e01e37" d="M4 9a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path fill="#b30f24" d="M4 12h16v3H4z"/><path fill="none" stroke="#7f0d1d" stroke-width="1.8" d="M9 7V5.5A2.5 2.5 0 0111.5 3h1A2.5 2.5 0 0115 5.5V7"/><circle cx="9" cy="13.5" r="1.1" fill="#ffe3e6"/><circle cx="15" cy="13.5" r="1.1" fill="#ffe3e6"/></symbol>
+<symbol id="i-bagw" viewBox="0 0 24 24"><path fill="#ffffff" d="M4 9a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path fill="#ffc9ce" d="M4 12h16v3H4z"/><path fill="none" stroke="#ffffff" stroke-width="1.8" d="M9 7V5.5A2.5 2.5 0 0111.5 3h1A2.5 2.5 0 0115 5.5V7"/><circle cx="9" cy="13.5" r="1.1" fill="#d92b3a"/><circle cx="15" cy="13.5" r="1.1" fill="#d92b3a"/></symbol>
 <symbol id="i-backpack" viewBox="0 0 24 24"><path fill="#12b5a5" d="M7 6a5 5 0 0110 0v1h1a2 2 0 012 2v9a3 3 0 01-3 3H7a3 3 0 01-3-3V9a2 2 0 012-2h1z"/><path fill="#0b8a7d" d="M8 13h8v4a2 2 0 01-2 2h-4a2 2 0 01-2-2z"/><path fill="none" stroke="#0b8a7d" stroke-width="1.8" d="M9.5 6a2.5 2.5 0 015 0"/></symbol>
 <symbol id="i-window" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="7" fill="#8ed8ff" stroke="#3a86ff" stroke-width="2"/><path fill="#fff" opacity=".65" d="M7 15c2-2.4 4-2.4 6 0 1.6-1.8 3.4-2 5-.8V18a3 3 0 01-3 3H9a3 3 0 01-3-3z"/></symbol>
 <symbol id="i-aisle" viewBox="0 0 24 24"><path fill="#3a86ff" d="M4 4h5v16H4zM15 4h5v16h-5z" opacity=".45"/><path fill="#14304d" d="M11 3h2v18h-2z"/><path fill="#ffb703" d="M12 5l2 3h-4zM12 19l-2-3h4z"/></symbol>
@@ -491,7 +518,7 @@ svg.ic{width:20px;height:20px;flex:none}
           <div class="cockpit"><span class="crew" id="crewAvatars"></span><span class="glass"><span></span><span></span></span><span class="crew" id="crewAvatars2"></span></div>
           <div class="door-row"><span class="door open" id="doorFront">FRONT DOOR · OPEN</span><span class="svc prio hidden" id="prioPill">PRIORITY ROW 1</span><span class="svc">GALLEY</span><span class="svc">LAV</span></div>
         </div>
-        <div class="bin-strip" id="binStrip"><span class="bin-ic"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></span><span class="bin-track"><span id="binFill"></span></span><span class="bin-txt" id="binTxt">Bags 0 / 0</span></div>
+        <div class="bin-strip" id="binStrip"><div class="bin-head"><span class="bin-ic"><svg class="ic" aria-hidden="true"><use href="#i-bagw"/></svg></span><span class="bin-txt" id="binTxt">Overhead bags 0/0</span><span class="bin-note" id="binNote"></span></div><div class="bin-track" id="binTrack"><span id="binFill"></span></div></div>
         <div class="rows" id="rowsEl"></div>
         <div class="cabin-tail" aria-hidden="true"><span class="cone"></span><span class="tail-name">ANDMORE AIR</span></div>
       </div>
@@ -549,12 +576,12 @@ svg.ic{width:20px;height:20px;flex:none}
 <div id="howOverlay" class="overlay hidden"><div class="modal" role="dialog" aria-modal="true">
   <h2>How to Play</h2>
   <div class="how-steps">
-    <div class="how-step"><span class="num">1</span><p><strong>Tap a passenger group</strong> waiting at the gate. It lights up gold. The gate shows as many groups as fit on your screen — on big flights, swipe the gate to flip to the rest.</p></div>
-    <div class="how-step"><span class="num">2</span><p><strong>Tap a glowing seat.</strong> Glowing seats are legal starts. Hover or press a seat to preview exactly which seats the group will take. The whole group sits together automatically.</p></div>
-    <div class="how-step"><span class="num">3</span><p><strong>Mind the tags.</strong> Window and aisle fans need their seat. Assigned travelers need their exact seat. Business tags need purple business rows. Priority boards first and sits up front — the gold rows at the front of the plane are reserved for Priority, and the gold pill by the door shows how many front rows. Window before aisle in the same rush, and big groups before solos when a level says so — breaking an order rule adds a clear delay.</p></div>
-    <div class="how-step"><span class="num">4</span><p><strong>Bags ride along.</strong> Each group's bags show beside its faces: a backpack rides under the seat, suitcases fly up into the overhead bins — watch the slim bin strip above the cabin fill as groups sit. From Flight 21 on, each row section's bin has limited space, gently at first and tighter the further you fly, so a group whose bags don't fit above one row must sit in another row.</p></div>
-    <div class="how-step"><span class="num">5</span><p><strong>Splitting (from Flight 16).</strong> Some groups are Flexible: select one and tap Split to divide it (4 → 2+2 or 3+1, 3 → 2+1, couples → 1+1) — no penalty, and split parts can Merge back while unboarded. Together groups (heart) may split too, but keeping them whole earns the 3-star bonus. Groups marked No split must always stay together.</p></div>
-    <div class="how-step"><span class="num">6</span><p><strong>Stars:</strong> 1 star for boarding everyone, 2 stars within the delay limit, 3 stars with zero delays plus the flight's special objective.</p></div>
+    <div class="how-step"><span class="num">1</span><p><strong>Tap a passenger group.</strong> It lights up gold. Swipe the gate to see more groups.</p></div>
+    <div class="how-step"><span class="num">2</span><p><strong>Tap a glowing seat.</strong> The group sits together. Press a seat to preview the fit.</p></div>
+    <div class="how-step"><span class="num">3</span><p><strong>Mind the tags.</strong> Window/aisle fans need their seat. Assigned = exact seat. Business = purple rows. Priority boards first, sits up front (gold rows). Wrong order = delay.</p></div>
+    <div class="how-step"><span class="num">4</span><p><strong>Bags:</strong> the red badge on each card = overhead bags. They fill the red bin strip above the cabin. From Flight 21, each section's bin is limited — FULL sections refuse more bags, so spread bag-heavy groups out.</p></div>
+    <div class="how-step"><span class="num">5</span><p><strong>Splitting (from Flight 16).</strong> Select a group, tap Split (4 → 2+2 or 3+1, 3 → 2+1, 2 → 1+1). Flexible = free. Together (♥) split loses the 3-star bonus. Merge undoes it. No split = never.</p></div>
+    <div class="how-step"><span class="num">6</span><p><strong>Stars:</strong> 1 = everyone boarded. 2 = within the delay limit. 3 = no delays + the flight's bonus.</p></div>
   </div>
   <div class="btn-row"><button class="btn btn-primary" id="howCloseBtn">Got It</button></div>
 </div></div>
@@ -1241,16 +1268,16 @@ function genLevel(id){
   var pax=groups.reduce(function(a,g){return a+g.size;},0);
   var cap=capacityOf(blocks,rows,blocked,reserved);
   var intros={
-    "Fully Booked":"A full flight — every usable seat must be filled and every group kept together.",
-    "Family Vacation":"Families on holiday: bigger groups, plenty of bags, patience required.",
-    "Business":"Business rows are purple at the front. Business-tagged travelers must sit there; aisle fans abound.",
-    "International":"A long-haul mix with assigned seats and picky travelers in play.",
-    "Regional Hop":"A short hop with a compact cabin and quick decisions.",
-    "Holiday":"Holiday crowds: families of four and festive, busy cabins.",
-    "Sports Charter":"A team charter — large groups that must stay together. Board big groups early to protect adjacent seats.",
-    "Crowded Cabin":"A crowded cabin where every block of seats counts.",
-    "Priority Challenge":"Priority travelers board first. Anyone jumping the queue adds a delay.",
-    "Large Group":"One big reservation energy: protect blocks of adjacent seats from the first tap."
+    "Fully Booked":"Full flight \u2014 every seat must be filled.",
+    "Family Vacation":"Holiday families: big groups, lots of bags.",
+    "Business":"Purple front rows = Business. Aisle fans abound.",
+    "International":"Long haul: assigned seats, picky travelers.",
+    "Regional Hop":"Short hop, small cabin, quick calls.",
+    "Holiday":"Holiday rush: groups of four, busy cabin.",
+    "Sports Charter":"Team charter: big groups, keep them together.",
+    "Crowded Cabin":"Crowded cabin \u2014 every block counts.",
+    "Priority Challenge":"Priority boards first \u2014 queue-jumping = delay.",
+    "Large Group":"One big booking: protect whole blocks early."
   };
   var challenge = type==="Priority Challenge" ? "Board the priority group first."
     : orderRule==="windowFirst" ? "Board the window traveler before the aisle traveler."
@@ -1258,13 +1285,13 @@ function genLevel(id){
     : assignedDone ? "Seat the assigned-seat traveler in exactly their seat."
     : "Fill all "+cap+" seats with zero delays.";
   var nameBits={"Fully Booked":"Full Flight","Family Vacation":"Beach Run","Business":"Boardroom Express","International":"Long Haul","Regional Hop":"Valley Hop","Holiday":"Holiday Rush","Sports Charter":"Team Charter","Crowded Cabin":"Cabin Squeeze","Priority Challenge":"Priority Lane","Large Group":"Big Reservation"};
-  if(hasPriority) challenge="Board Priority first, seated in rows 1"+(priorityZone>1?"\u2013"+priorityZone:"")+".";
+  if(hasPriority) challenge="Priority first, rows 1"+(priorityZone>1?"\u2013"+priorityZone:"")+".";
   return { id:id, name:(nameBits[type]||"Flight")+" "+id, type:type, plane:plane, blocks:blocks, rows:rows, blocked:blocked, reserved:reserved, bizRows:bizRows,
     orderRule:orderRule, binCap: binCaps, priorityZone: priorityZone, maxDelays: ap<2?2:3,
-    intro: id===16 ? "New — groups can split! Seat 2B is out of service, leaving two single seats in row 2. The flexible duo fits nowhere whole: tap the duo, tap Split, then seat one traveler in 2A and one in 2C. "+pax+" passengers, "+cap+" usable seats."
-      : id===21 ? "New challenge — overhead bags! From this flight on, each row section's bin holds only a few bags (watch the segmented strip above the cabin). Spread bag-heavy groups across sections — a full section refuses more bags. "+pax+" passengers, "+cap+" usable seats."
-      : intros[type]+" "+pax+" passengers, "+cap+" usable seats on a "+plane.toLowerCase()+"."+(splitDesignated?" One seat is out of service mid-block — a flexible group may need to split to fill the single seats it leaves.":""),
-    challenge: id===16 ? "Split the flexible duo into the single seats 2A and 2C, beside blocked 2B." : challenge, groups:groups };
+    intro: id===16 ? "New: groups can split! Blocked 2B leaves two single seats."
+      : id===21 ? "New: overhead bins are limited."
+      : intros[type]+(splitDesignated?" Blocked seat may force a split.":""),
+    challenge: id===16 ? "Split the duo into 2A + 2C (2B is blocked)." : challenge, groups:groups };
 }
 var LEVELS=CORE.slice();
 for(var _id=16;_id<=125;_id++) LEVELS.push(genLevel(_id));
@@ -1379,14 +1406,24 @@ function lugTotals(){ var need=0,stowed=0; if(game) game.groups.forEach(function
 function updateBinStrip(){
   var strip=$("binStrip"); if(!strip||!game) return;
   var lt=lugTotals();
-  var bf=$("binFill"); if(bf) bf.style.width=(lt.need?Math.round(lt.stowed/lt.need*100):0)+"%";
+  var track=$("binTrack"), note=$("binNote");
   if(game.level.binCap){
-    var loads=segLoadMap(), track=document.querySelector(".bin-track"), totalCap=0, fullest=0, fullestCap=0;
-    var segsHtml="";
-    for(var r=1;r<=game.level.rows;r++) game.level.blocks.forEach(function(n,bi){ var cap=binCapValue(game.level,bi), load=loads[segKey(r,bi)]||0; totalCap+=cap; if(cap&&isFinite(cap)&&(fullestCap===0||(load/cap)>(fullest/fullestCap))){ fullest=load; fullestCap=cap; } segsHtml+='<span class="bin-seg'+(load>=cap?" full":"")+'"><i style="width:'+(cap?Math.round(load/cap*100):0)+'%"></i></span>'; });
+    /* Capped bins: one segment per row section. The first segment of each
+       row carries its row number ("1 · 0/3"); every segment shows load/cap,
+       fills RED as bags stow, and a full section goes solid red = FULL.
+       The head line is plain words; the note names the per-section max —
+       or the first FULL row, which is what the player needs to act on. */
+    var loads=segLoadMap(), segsHtml="", caps=[], firstFullRow=0;
+    for(var r=1;r<=game.level.rows;r++) game.level.blocks.forEach(function(n,bi){ var cap=binCapValue(game.level,bi), load=loads[segKey(r,bi)]||0; if(caps.indexOf(cap)<0) caps.push(cap); var isFull=cap>0&&load>=cap; if(isFull&&!firstFullRow) firstFullRow=r; var lab=isFull?"FULL":((bi===0?(r+" \u00B7 "):"")+load+"/"+cap); segsHtml+='<span class="bin-seg'+(isFull?" full":(load>0?" part":""))+'"><i style="width:'+(cap?Math.round(load/cap*100):0)+'%"></i><em>'+lab+"</em></span>"; });
     if(track) track.innerHTML=segsHtml;
-    $("binTxt").textContent="Bins "+lt.stowed+" / "+lt.need+" \u00B7 fullest "+fullest+"/"+fullestCap;
-  } else $("binTxt").textContent= lt.need?("Bags "+lt.stowed+" / "+lt.need+" stowed"):"No overhead bags on this flight";
+    $("binTxt").textContent="Overhead bags "+lt.stowed+"/"+lt.need;
+    if(note){ caps.sort(function(a,b){return a-b;}); var capTxt=caps.length>1?("Max "+caps[0]+"\u2013"+caps[caps.length-1]+" per section"):("Max "+caps[0]+" per section");
+      note.textContent=firstFullRow?("Row "+firstFullRow+" bin FULL"):capTxt; note.classList.toggle("full",!!firstFullRow); }
+  } else {
+    if(track) track.innerHTML='<span id="binFill" style="width:'+(lt.need?Math.round(lt.stowed/lt.need*100):0)+'%"></span>';
+    $("binTxt").textContent= lt.need?("Overhead bags "+lt.stowed+"/"+lt.need):"No overhead bags on this flight";
+    if(note){ note.textContent=""; note.classList.remove("full"); }
+  }
 }
 function animateBagToBin(g,seatEl){
   var strip=$("binStrip"); if(!strip||!seatEl) return;
@@ -1401,30 +1438,36 @@ function animateBagToBin(g,seatEl){
 }
 function openObjectives(levelId){
   var level=LEVELS[levelId-1]; pendingLevel=level; var ap=airportOf(levelId);
-  $("objTitle").textContent="Flight "+level.id+" — "+level.name;
-  $("objRoute").textContent=ap.name+" ("+ap.code+") · "+level.type+" · "+level.plane+" · "+totalPax(level)+" passengers · "+capacityOf(level.blocks,level.rows,level.blocked,level.reserved)+" usable seats";
-  $("objBody").innerHTML="<p>"+level.intro+"</p><p><strong>Tap a passenger, then tap a seat.</strong></p>";
-  var items=[
-    {ic:"check",t:"1 star — Board all "+totalPax(level)+" passengers."},
-    {ic:"clock",t:"2 stars — Finish with "+level.maxDelays+" or fewer boarding delays."},
-    {ic:"star",t:"3 stars — Zero delays plus: "+level.challenge}
-  ];
-  if(level.bizRows) items.push({ic:"users",t:"Front row is Business Class (purple). Business-tagged groups must sit there."});
+  /* Short title that always fits one line: "F22 · Boardroom Express"
+     (generated names carry a trailing flight number — strip the repeat). */
+  $("objTitle").textContent="F"+level.id+" \u00B7 "+level.name.replace(/\s+\d+$/,"");
+  $("objRoute").textContent=ap.code+" \u00B7 "+level.type+" \u00B7 "+totalPax(level)+" pax \u00B7 "+capacityOf(level.blocks,level.rows,level.blocked,level.reserved)+" seats";
+  /* One short intro line. Long hand-written intros that repeat a bullet
+     below get a tight override; generated intros no longer repeat the
+     passenger/seat counts (the route line above already shows them). */
+  var shortIntros={9:"Window and aisle fans need their seat \u2014 check the tag.",11:"Priority boards first and sits in row 1.",15:"Everything at once: Priority, window + aisle fans, one seat out.",16:"New: groups can split! Blocked 2B leaves two single seats.",21:"New: overhead bins are limited."};
+  var intro=shortIntros[level.id]||level.intro.replace(/ \d+ passengers, \d+ usable seats( on a [^.]+)?\./g,"");
+  $("objBody").innerHTML="<p>"+intro+"</p>";
   var flexN=level.groups.filter(function(g){return g.size>=2&&g.cohesion==="flex";}).length;
   var prefN=level.groups.filter(function(g){return g.size>=2&&g.cohesion==="prefer";}).length;
+  var ch=level.challenge.replace(/\s*with zero delays\.?$/i,"").replace(/\.$/,"");
+  var items=[
+    {ic:"check",t:"1 star \u2014 Board all "+totalPax(level)+"."},
+    {ic:"clock",t:"2 stars \u2014 At most "+level.maxDelays+" delay"+(level.maxDelays===1?"":"s")+"."},
+    {ic:"star",t:"3 stars \u2014 No delays + "+ch.charAt(0).toLowerCase()+ch.slice(1)+"."+(prefN?" Keep Together groups whole.":"")}
+  ];
+  if(level.bizRows) items.push({ic:"users",t:"Front row = Business (purple). Business groups sit there."});
   if(level.id>=16&&(flexN||prefN)){
-    items.push({ic:"split",t:"Splitting: tap a group, then tap Split. Flexible groups split with no penalty. Together groups (heart) may split too — but the 3-star challenge needs every Together group kept in one piece. Split parts can Merge back while unboarded."});
-    items[2].t="3 stars — Zero delays plus: "+level.challenge+(prefN?" And keep every Together group whole.":"");
+    items.push({ic:"split",t:"Split: tap a group, then Split. Flexible = free. Together (\u2665) split loses 3 stars. Merge undoes it."});
   }
-  if((level.reserved||[]).length) items.push({ic:"ticket",t:(level.reserved||[]).length+" seat(s) are RESERVED and cannot be used: "+level.reserved.join(", ")+"."});
-  if((level.blocked||[]).length) items.push({ic:"x",t:(level.blocked||[]).length+" seat(s) out of service: "+level.blocked.join(", ")+"."});
+  if((level.reserved||[]).length) items.push({ic:"ticket",t:"Reserved \u2014 can\u2019t use: "+level.reserved.join(", ")+"."});
+  if((level.blocked||[]).length) items.push({ic:"x",t:"Out of service: "+level.blocked.join(", ")+"."});
+  if(level.priorityZone) items.push({ic:"flag",t:"Priority: board first, rows 1"+(level.priorityZone>1?"\u2013"+level.priorityZone:"")+" only. Front rows are Priority-only."});
+  /* ONE bags bullet (the two old ones said the same thing twice). */
   var ltNeed=level.groups.reduce(function(a,g){return a+(g.lug||0);},0);
-  if(ltNeed>0) items.push({ic:"bag",t:"Bags: "+ltNeed+" overhead bags \u2014 shown on each passenger card; watch them fill the slim bin strip above the cabin as groups sit."});
-  if(level.priorityZone) items.push({ic:"flag",t:"Priority: board first, sit up front (rows 1"+(level.priorityZone>1?"\u2013"+level.priorityZone:"")+" only). The front "+(level.priorityZone>1?"rows are":"row is")+" reserved for Priority — nobody else can sit there."});
-  if(level.binCap){ var bcaps=level.binCap, bTot=level.groups.reduce(function(a,g){return a+(g.lug||0);},0), cTot=level.rows*bcaps.reduce(function(a,b){return a+b;},0), cMax=Math.max.apply(null,bcaps), cMin=Math.min.apply(null,bcaps);
-    items.push({ic:"bag",t:"Overhead bins are limited: "+bTot+" bags for "+cTot+" bin spaces. Each row section holds at most "+(cMin===cMax?cMax:(cMin+"\u2013"+cMax))+" bags — spread bag-heavy groups across sections; a full section refuses more bags."});
-    if(level.id===FIRST_BIN_ID) items.push({ic:"bulb",t:"New on this flight: bags now count. Each card shows its group's bags — plan which section every group sits in."});
-  }
+  if(level.binCap){ var bcaps=level.binCap, cMax=Math.max.apply(null,bcaps), cMin=Math.min.apply(null,bcaps);
+    items.push({ic:"bag",t:(level.id===FIRST_BIN_ID?"New \u2014 ":"")+"Bags: "+ltNeed+" overhead, max "+(cMin===cMax?cMax:(cMin+"\u2013"+cMax))+" per section. Spread bag-heavy groups out."});
+  } else if(ltNeed>0) items.push({ic:"bag",t:"Bags: "+ltNeed+" overhead. Red badge on each card shows the count."});
   var list=$("objList"); list.innerHTML="";
   items.forEach(function(it){ list.appendChild(el("li",null,icon(it.ic)+"<span>"+it.t+"</span>")); });
   $("objectivesOverlay").classList.remove("hidden");
@@ -1497,6 +1540,20 @@ function setStatus(msg,kind){ var s=$("statusLine"); s.textContent=msg; s.classN
    grid's real rendered height (the empty band Andrew saw) and widens the page
    to match. If only 2 rows fit comfortably, paging stays exactly as it was. */
 function dockPerPage(){ return (game&&game.dockPerPage)||6; }
+/* Balanced paging: pages share the waiting groups as evenly as possible
+   (8 waiting at 6-per-page shows 4 + 4, never 6 + 2 over a big empty band).
+   Page sizes differ by at most one card; capacity (dockPerPage) is a max,
+   never a squeeze — cards keep their fixed size either way. */
+function dockPageCount(n){ return Math.max(1,Math.ceil(n/dockPerPage())); }
+function dockPageBounds(n,page){
+  var pages=dockPageCount(n), base=Math.floor(n/pages), rem=n%pages;
+  return { pages:pages, start:page*base+Math.min(page,rem), size:base+(page<rem?1:0) };
+}
+function dockPageIndexFor(n,pos){
+  var pages=dockPageCount(n), base=Math.floor(n/pages), rem=n%pages, start=0;
+  for(var p=0;p<pages;p++){ var sz=base+(p<rem?1:0); if(pos<start+sz) return p; start+=sz; }
+  return pages-1;
+}
 function fitDockPages(){
   if(!game) return;
   var scr=$("screen-game"); if(!scr||scr.classList.contains("hidden")) return;
@@ -1562,8 +1619,10 @@ function fitCabin(){
   var maxHByBudget=Math.floor((cabinRoom(cardH)-overhead-(rowsN-1)*rowGap)/rowsN);
   if(maxHByBudget>0&&h>maxHByBudget){
     h=maxHByBudget;
-    /* still too tall even for minimum seats? trade card height for seat height */
-    while(h<34&&cardH>62){ cardH-=4; maxHByBudget=Math.floor((cabinRoom(cardH)-overhead-(rowsN-1)*rowGap)/rowsN); if(maxHByBudget>0) h=maxHByBudget; }
+    /* still too tall even for minimum seats? trade card height for seat height —
+       but never below the floor where the card's own rows stop fitting */
+    var cardFloorT=vh<800?70:84;
+    while(h<34&&cardH>cardFloorT){ cardH=Math.max(cardFloorT,cardH-4); maxHByBudget=Math.floor((cabinRoom(cardH)-overhead-(rowsN-1)*rowGap)/rowsN); if(maxHByBudget>0) h=maxHByBudget; }
     h=Math.max(28,h);
     if(h<Math.round(w*0.92)) w=Math.max(26,Math.round(h*1.02));
   }
@@ -1574,7 +1633,7 @@ function fitCabin(){
     var gh=Math.min(maxHByBudget,Math.round(growWCap*1.15),Math.round(seatW*1.15));
     if(gh>h){ h=gh; w=Math.max(w,Math.min(seatW,growWCap,Math.round(h/1.15))); }
   }
-  if(screen){ screen.style.setProperty("--cardH",cardH+"px"); screen.style.setProperty("--avatarH",Math.max(24,Math.round(cardH*0.42))+"px"); }
+  if(screen){ screen.style.setProperty("--cardH",cardH+"px"); screen.style.setProperty("--avatarH",Math.max(22,Math.round(cardH*((window.innerHeight||800)<800?0.32:0.34)))+"px"); }
   cabin.style.setProperty("--seatW",w+"px");
   cabin.style.setProperty("--seatH",h+"px");
   cabin.style.setProperty("--rowGap",rowGap+"px");
@@ -1600,7 +1659,8 @@ function fitCorrection(){
   fitCorrection._n=(fitCorrection._n||0)+1; if(fitCorrection._n>10) return;
   if(cabin){ var curH=parseFloat(cabin.style.getPropertyValue("--seatH"))||48; if(curH>27) cabin.style.setProperty("--seatH",Math.max(26,curH-4)+"px"); }
   var ch=parseInt(scr.style.getPropertyValue("--cardH"),10)||88;
-  if(ch>58){ var nch=ch-5; scr.style.setProperty("--cardH",nch+"px"); scr.style.setProperty("--avatarH",Math.max(22,Math.round(nch*0.42))+"px"); }
+  var cardFloor=(window.innerHeight||800)<800?70:84; /* below this the card's own rows (faces, name, tags, bag line) no longer fit — shrink seats instead */
+  if(ch>cardFloor){ var nch=Math.max(cardFloor,ch-5); scr.style.setProperty("--cardH",nch+"px"); scr.style.setProperty("--avatarH",Math.max(22,Math.round(nch*((window.innerHeight||800)<800?0.32:0.34)))+"px"); }
   if(window.requestAnimationFrame) requestAnimationFrame(fitCorrection);
 }
 function renderCabin(){
@@ -1651,11 +1711,12 @@ function renderDock(){
   var grid=$("groupGrid"); grid.innerHTML="";
   var waiting=game.groups.filter(function(g){return !g.boarded;});
   var per=dockPerPage();
-  var pages=Math.max(1,Math.ceil(waiting.length/per));
+  var pages=dockPageCount(waiting.length);
   if(typeof game.dockPage!=="number"||game.dockPage<0) game.dockPage=0;
   if(game.dockPage>pages-1) game.dockPage=pages-1; /* never strand the player on an emptied page */
   var page=game.dockPage;
-  var visible=waiting.slice(page*per,page*per+per);
+  var bounds=dockPageBounds(waiting.length,page);
+  var visible=waiting.slice(bounds.start,bounds.start+bounds.size);
   $("queueNote").textContent=waiting.length?(waiting.length+" waiting"+(pages>1?" \u00B7 "+pages+" pages \u2014 swipe to flip":"")):"All aboard";
   if(!waiting.length){ var cp=completePanel(); cp.style.gridRow="span "+(game.dockRows||2); grid.appendChild(cp); }
   else visible.forEach(function(g){ grid.appendChild(groupCard(g)); });
@@ -1693,7 +1754,7 @@ function updateSplitBtn(){
 }
 function dockPageFor(g){
   var waiting=game.groups.filter(function(x){return !x.boarded;});
-  var pos=waiting.indexOf(g); if(pos>=0) game.dockPage=Math.floor(pos/dockPerPage());
+  var pos=waiting.indexOf(g); if(pos>=0) game.dockPage=dockPageIndexFor(waiting.length,pos);
 }
 function doSplitSelected(sizes){
   if(!game||game.selected==null) return;
@@ -1735,7 +1796,7 @@ function onSplitBtn(){
 function flipDock(dir){
   if(!game) return;
   var waiting=game.groups.filter(function(g){return !g.boarded;});
-  var pages=Math.max(1,Math.ceil(waiting.length/dockPerPage()));
+  var pages=dockPageCount(waiting.length);
   game.dockPage=Math.min(pages-1,Math.max(0,(game.dockPage||0)+dir));
   AudioFX.click(); renderDock(); /* selection (game.selected) is untouched, so it survives flipping */
 }
@@ -1804,8 +1865,8 @@ function groupCard(g){
   if(g.partOf!=null) traitsText.push("split part of "+g.origLabel+" — select it and tap Merge to put the group back together");
   else if(game.level.id>=16&&g.size>=2){ if(g.cohesion==="flex") traitsText.push("flexible group: may split with no penalty"); else if(g.cohesion==="prefer") traitsText.push("prefers to stay together: may split, but splitting loses the together bonus"); else traitsText.push("must stay together: cannot split"); }
   b.setAttribute("aria-label",g.label+", "+traitsText.join(", "));
-  var bagsHtml = g.lug>0 ? '<span class="g-bags">'+icon("bag")+(g.lug>1?"<b>\u00D7"+g.lug+"</b>":"")+"</span>" : '<span class="g-bags">'+icon("backpack")+"</span>";
-  b.innerHTML='<span class="avatars'+(g.size>=4?" many":"")+'">'+av+'</span>'+bagsHtml+'<span class="g-name">'+g.label+'</span><span class="g-tags">'+tags+'</span>';
+  var bagsHtml = g.lug>0 ? '<span class="g-bags">'+icon("bagw")+(g.lug+" bag"+(g.lug>1?"s":""))+"</span>" : '<span class="g-bags zero">'+icon("backpack")+"0 bags</span>";
+  b.innerHTML='<span class="avatars'+(g.size>=4?" many":"")+'">'+av+'</span><span class="g-name">'+g.label+'</span><span class="g-tags">'+tags+'</span>'+bagsHtml;
   b.addEventListener("click",function(){
     if(game.busy||game.complete) return;
     if(Date.now()-lastSwipeAt<400) return; /* this tap was the end of a page swipe, not a selection */
@@ -1888,7 +1949,7 @@ function placementError(g,winSeats,level,segMapFn){
   if(g.cls==="business"){ if(!winSeats.every(function(x){return x.biz;})) return g.label+" — Business seats only."; }
   else if(level.bizRows){ if(winSeats.some(function(x){return x.biz;})&&g.cls!=="business") return "Purple seats are Business only."; }
   if(g.pref){ if(g.size===1){ if(winSeats[0].type!==g.pref) return g.label+" needs a "+g.pref+" seat."; } else if(!winSeats.some(function(x){return x.type===g.pref;})) return g.label+" needs a "+g.pref+" seat."; }
-  if(level.binCap&&g.lug>0){ var cap=binCapValue(level,winSeats[0].block); var load=segMapFn?segMapFn(segKey(winSeats[0].row,winSeats[0].block)):0; if(load+g.lug>cap) return "Overhead bin row "+winSeats[0].row+" full — try another."; }
+  if(level.binCap&&g.lug>0){ var cap=binCapValue(level,winSeats[0].block); var load=segMapFn?segMapFn(segKey(winSeats[0].row,winSeats[0].block)):0; if(load+g.lug>cap) return "Overhead bin row "+winSeats[0].row+" is FULL — try another row."; }
   return null;
 }
 function segLoadMap(){ var m={}; if(game) game.groups.forEach(function(g){ if(g.boarded&&g.segKey) m[g.segKey]=(m[g.segKey]||0)+g.lug; }); return m; }
@@ -1993,7 +2054,7 @@ function doHint(){
   if(!waiting.length) return;
   waiting.sort(function(a,b){ return (b.priority-a.priority)||((a.zone==="window"?0:1)-(b.zone==="window"?0:1))||(b.size-a.size); });
   for(var i=0;i<waiting.length;i++){ var anchors=validAnchors(waiting[i]);
-    if(anchors.length){ game.selected=waiting[i].idx; var dispOrder=game.groups.filter(function(x){return !x.boarded;}); var dIdx=dispOrder.indexOf(waiting[i]); if(dIdx>=0) game.dockPage=Math.floor(dIdx/dockPerPage()); game.hints++; SAVE.hintsUsed++; syncInProgress(); persist(); renderDock(); markValidAnchors();
+    if(anchors.length){ game.selected=waiting[i].idx; var dispOrder=game.groups.filter(function(x){return !x.boarded;}); var dIdx=dispOrder.indexOf(waiting[i]); if(dIdx>=0) game.dockPage=dockPageIndexFor(dispOrder.length,dIdx); game.hints++; SAVE.hintsUsed++; syncInProgress(); persist(); renderDock(); markValidAnchors();
       previewPlacement(anchors[0]);
       setStatus("Hint: "+waiting[i].label+" \u2192 seat "+anchors[0]+".",""); AudioFX.select(); return; } }
   setStatus("No spot found — try Undo or Restart.","warn");
@@ -2060,12 +2121,12 @@ function showResults(){
   var rows=[["users","Passengers", totalPax(level)+" / "+totalPax(level)],["bag","Luggage", lt.stowed+" / "+lt.need],["clock","Boarding delays", String(game.delays)],["star","Special challenge", specialMet()?"Completed":"Not completed"]];
   $("resTable").innerHTML=rows.map(function(r){ return "<tr><td>"+icon(r[0])+r[1]+"</td><td>"+r[2]+"</td></tr>"; }).join("");
   var why=[];
-  if(stars<3&&game.delays>0) why.push("Star 3 missed: it needs zero delays and the special challenge — this flight had "+game.delays+" delay"+(game.delays===1?"":"s")+".");
-  if(stars<3&&!preferKept()) why.push("Star 3 missed: a Together group was split — keeping Together groups in one piece earns the bonus. Splitting Flexible groups is always free.");
-  if(stars<2) why.push("Star 2 missed: it allows at most "+level.maxDelays+" delays.");
+  if(stars<3&&game.delays>0) why.push("No 3rd star: needs 0 delays + the bonus (you had "+game.delays+").");
+  if(stars<3&&!preferKept()) why.push("No 3rd star: a Together group was split. Flexible splits are free.");
+  if(stars<2) why.push("No 2nd star: over "+level.maxDelays+" delays.");
   $("resWhy").textContent = stars===3 ? "Every star earned — perfect boarding." : why.join(" ");
   $("resCoins").textContent="Reward: +"+coins+" coins";
-  $("resReward").textContent=reward?("Airport complete — special livery unlocked in the Hangar: "+reward.name+". Next airport is open on the Flight Map."):"";
+  $("resReward").textContent=reward?("Airport done! "+reward.name+" livery unlocked (Hangar). Next airport open."):"";
   $("resNextBtn").textContent=level.id>=TOTAL_LEVELS?"Finish — Flight Map":"Next Flight";
   $("resultsOverlay").classList.remove("hidden"); refreshWallet();
 }
@@ -2299,12 +2360,12 @@ function runFlightChecks(){
   check("Every passenger card can be tapped (one full page visible)",function(){
     game=makeTestGame(LEVELS[3]); renderDock();
     var cards=$("groupGrid").querySelectorAll(".group-card");
-    var expect=Math.min(game.groups.length,dockPerPage());
+    var expect=dockPageBounds(game.groups.length,0).size;
     assert(cards.length===expect,"Expected "+expect+" visible cards, saw "+cards.length);
     cards[0].click(); assert(game.selected===game.groups[0].idx,"First card did not select");
     cards[1].click(); assert(game.selected===game.groups[1].idx,"Second card did not select");
     cards[1].click(); assert(game.selected===null,"Re-tap did not deselect");
-    return "Cards select, switch and deselect; a page shows "+expect+" of "+game.groups.length+" groups at the current card size (page size adapts to real dock height, never by shrinking cards).";
+    return "Cards select, switch and deselect; page 1 shows "+expect+" of "+game.groups.length+" groups — pages are balanced (8 waiting at 6-per-page splits 4 + 4, never 6 + 2) at the current fixed card size (page size adapts to real dock height, never by shrinking cards).";
   });
   check("Every seat can be selected; duplicate boarding prevented",function(){
     game=makeTestGame(LEVELS[0]); renderCabin(); renderDock();
@@ -2368,7 +2429,7 @@ function runFlightChecks(){
     var fullErr=placementError(baggy,[s0],capped,function(){ return cap0; });
     assert(fullErr&&/overhead bin/i.test(fullErr),"Full-bin refusal missing or unclear: "+fullErr);
     assert(!placementError(baggy,[s0],capped,function(){ return 0; }),"Empty bin refused a bag that fits the cap");
-    return "Cards carry backpack/suitcase glyphs; one slim segmented bin strip tracks every section; baggage first bites on Flight 21 (gentle), tightens through New York, and caps drop from London onward — a full section refuses with a plain-language message.";
+    return "Cards carry a red 'N bags' badge in plain words (muted '0 bags' when none); one bin strip reads 'Overhead bags x/y' over a segmented bar — one labeled segment per section, red fill as bags stow, solid red FULL when a section is full; baggage first bites on Flight 21 (gentle), tightens through New York, and caps drop from London onward — a full section refuses with a plain-language message.";
   });
   check("Baggage capacity is genuinely tight on later flights and refuses in live play",function(){
     function tightness(l){ var bags=l.groups.reduce(function(a,g){return a+(g.lug||0);},0), cap=l.rows*l.binCap.reduce(function(a,b){return a+b;},0); return {bags:bags,cap:cap,ratio:bags/cap}; }
