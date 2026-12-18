@@ -107,6 +107,42 @@ workflows:
           test -d "$XCODE_WORKSPACE" \
             || { echo "ERROR: $XCODE_WORKSPACE missing — pod install did not run" >&2; exit 1; }
           echo "OK: UMP 2.x pinned, workspace exists"
+      - name: Assert home-screen display name
+        script: |
+          # Build 1 shipped with the label "PackthePlane" on device even
+          # though the overlay plist says "Pack the Plane" — something in
+          # project generation/sync rewrites it. Re-assert after cap sync,
+          # on the exact plist Xcode will bundle, and print the result.
+          python3 - <<'PYEOF'
+          import plistlib
+          path = "ios/App/App/Info.plist"
+          with open(path, "rb") as f:
+              plist = plistlib.load(f)
+          print("Before:", plist.get("CFBundleDisplayName"), "|", plist.get("CFBundleName"), "| build", plist.get("CFBundleVersion"))
+          plist["CFBundleDisplayName"] = "Pack the Plane"
+          plist["CFBundleName"] = "Pack the Plane"
+          with open(path, "wb") as f:
+              plistlib.dump(plist, f)
+          with open(path, "rb") as f:
+              check = plistlib.load(f)
+          assert check["CFBundleDisplayName"] == "Pack the Plane", check
+          assert check["CFBundleVersion"] == "2", check
+          print("After:", check["CFBundleDisplayName"], "| build", check["CFBundleVersion"])
+          PYEOF
+          # Also pin the generated-Info.plist build setting if present, so
+          # Xcode cannot override the file value with PRODUCT_NAME.
+          PBXPROJ="ios/App/App.xcodeproj/project.pbxproj"
+          if grep -q "INFOPLIST_KEY_CFBundleDisplayName" "$PBXPROJ"; then
+            python3 - <<'PYEOF'
+          import re
+          path = "ios/App/App.xcodeproj/project.pbxproj"
+          text = open(path).read()
+          text = re.sub(r'INFOPLIST_KEY_CFBundleDisplayName = [^;]+;',
+                        'INFOPLIST_KEY_CFBundleDisplayName = "Pack the Plane";', text)
+          open(path, "w").write(text)
+          print("Pinned INFOPLIST_KEY_CFBundleDisplayName in project.pbxproj")
+          PYEOF
+          fi
       - name: Set up code signing
         script: |
           keychain initialize

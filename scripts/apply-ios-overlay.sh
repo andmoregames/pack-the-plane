@@ -60,6 +60,8 @@ PYEOF
 fail() { echo "ERROR: $1" >&2; exit 1; }
 PLIST="$TARGET_DIR/Info.plist"
 
+grep -A1 "CFBundleDisplayName" "$PLIST" | grep -q "<string>Pack the Plane</string>" \
+  || fail "CFBundleDisplayName is not exactly 'Pack the Plane' in Info.plist"
 grep -q "com.andmore.packtheplane" "$PLIST" \
   || fail "bundle ID com.andmore.packtheplane missing from Info.plist"
 grep -q "CFBundleExecutable" "$PLIST" \
